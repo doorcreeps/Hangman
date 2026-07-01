@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Виселица 🎯 Для компании</title>
+    <style>
+        /* ===== ВСЕ СТИЛИ (ТАКИЕ ЖЕ КАК В ПРЕДЫДУЩЕЙ ВЕРСИИ) ===== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: linear-gradient(145deg, #1e2b3a, #0f1722);
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            padding: 12px;
+            margin: 0;
+            touch-action: manipulation;
+            transition: background 0.5s ease;
+        }
+        body.theme-forest { background: linear-gradient(145deg, #1a3a1a, #0a1f0a); }
+        body.theme-ocean { background: linear-gradient(145deg, #0a2a4a, #041525); }
+        body.theme-fire { background: linear-gradient(145deg, #3a1a0a, #1f0a04); }
+        body.theme-space { background: linear-gradient(145deg, #0a0a2a, #04041a); }
+        body.theme-rainbow { background: linear-gradient(145deg, #2a0a3a, #1a0a2a); }
+
+        .game-container {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border-radius: 32px;
+            padding: 20px 18px 30px;
+            max-width: 750px;
+            width: 100%;
+            box-shadow: 0 25px 50px -8px rgba(0,0,0,0.8);
+            border: 1px solid rgba(255,255,255,0.06);
+            transition: 0.3s;
+        }
+        h1 {
+            text-align: center;
+            font-weight: 500;
+            letter-spacing: 2px;
+            color: #e8edf5;
+            font-size: clamp(1.4rem, 5vw, 2.1rem);
+            margin-top: -5px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        h1 span {
+            background: #2d4055;
+            padding: 2px 16px;
+            border-radius: 60px;
+            font-size: clamp(0.7rem, 2.5vw, 1.1rem);
+            font-weight: 400;
+            color: #b6cdff;
+        }
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+        }
+        .currency-display {
+            background: #1b2b3d;
+            padding: 6px 16px 6px 12px;
+            border-radius: 40px;
+            border: 1px solid #f7b731;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            font-weight: 600;
+            color: #ffd966;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .currency-display:hover { transform: scale(1.02); border-color: #ffd966; }
+        .currency-display .coin { font-size: clamp(1.2rem, 3vw, 1.6rem); }
+        .currency-display .amount { min-width: 30px; }
+        .currency-display .rub { color: #7ecf8a; margin-left: 4px; }
+        .currency-display .timer { 
+            font-size: 0.7rem; 
+            color: #8aacd0; 
+            margin-left: 4px;
+            background: #0f1a26;
+            padding: 2px 8px;
+            border-radius: 20px;
+        }
+        .btn-group-top { display: flex; gap: 8px; flex-wrap: wrap; }
+        .btn {
+            background: #3e5d80;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: clamp(0.9rem, 2.2vw, 1.1rem);
+            color: white;
+            cursor: pointer;
+            transition: 0.15s;
+            box-shadow: 0 5px 0 #1d3144;
+            letter-spacing: 0.6px;
+            border: 1px solid #6787aa;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            white-space: nowrap;
+        }
+        .btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #1d3144; }
+        .btn.shop-btn { background: #7a5a2a; border-color: #c9a84a; }
+        .btn.shop-btn.active { background: #c97d3a; border-color: #e8a55a; }
+        .btn.quest-btn { background: #4a3a7a; border-color: #8a6aba; }
+        .btn.quest-btn.active { background: #7a4aba; border-color: #aa6ada; }
+        .hangman-display {
+            display: flex;
+            justify-content: center;
+            margin: 4px 0 6px;
+        }
+        .hangman-svg {
+            background: #1a2736;
+            border-radius: 40px;
+            padding: 10px 15px 6px;
+            width: 100%;
+            max-width: 260px;
+            height: auto;
+            box-shadow: inset 0 0 0 1px #3a4c62;
+            transition: background 0.5s ease;
+        }
+        body.theme-forest .hangman-svg { background: #1a3a1a; }
+        body.theme-ocean .hangman-svg { background: #0a2a4a; }
+        body.theme-fire .hangman-svg { background: #3a1a0a; }
+        body.theme-space .hangman-svg { background: #0a0a2a; }
+        body.theme-rainbow .hangman-svg { background: #2a0a3a; }
+
+        .question-area {
+            background: #1f3144;
+            padding: 12px 14px;
+            border-radius: 40px;
+            margin: 10px 0 8px;
+            text-align: center;
+            font-size: clamp(0.95rem, 3vw, 1.2rem);
+            color: #b6d0f0;
+            border: 1px dashed #4f6d91;
+            min-height: 3.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            word-break: break-word;
+            transition: background 0.5s ease;
+        }
+        .question-area .label {
+            background: #2f4a68;
+            padding: 3px 14px;
+            border-radius: 40px;
+            font-size: clamp(0.6rem, 2vw, 0.8rem);
+            font-weight: 600;
+            color: #b6d4ff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            flex-shrink: 0;
+        }
+        .question-area .question-text { font-weight: 500; color: #ecf4ff; }
+        .question-area .difficulty {
+            font-size: 0.7rem;
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        .difficulty.easy { background: #2a6b5e; color: #8aedb0; }
+        .difficulty.medium { background: #7a6a2a; color: #ffd966; }
+        .difficulty.hard { background: #6a2a3a; color: #ff8a8a; }
+        .word-area {
+            background: #0f1a26;
+            padding: 16px 12px 14px;
+            border-radius: 60px;
+            margin: 12px 0 16px;
+            text-align: center;
+            letter-spacing: clamp(4px, 1.5vw, 8px);
+            font-size: clamp(1.6rem, 6vw, 2.6rem);
+            font-weight: 600;
+            color: #f0f6ff;
+            box-shadow: 0 4px 0 #0b1119;
+            border-bottom: 2px solid #3f5a78;
+            word-break: break-all;
+            line-height: 1.4;
+            min-height: 3.5rem;
+            transition: background 0.5s ease, border-color 0.5s ease;
+        }
+        body.theme-forest .word-area { border-bottom-color: #4a8a4a; }
+        body.theme-ocean .word-area { border-bottom-color: #4a6a8a; }
+        body.theme-fire .word-area { border-bottom-color: #8a4a2a; }
+        body.theme-space .word-area { border-bottom-color: #6a4a8a; }
+        body.theme-rainbow .word-area { border-bottom-color: #8a4a6a; }
+
+        .letters-guessed {
+            text-align: center;
+            color: #a1bbd9;
+            font-size: clamp(1rem, 3vw, 1.3rem);
+            letter-spacing: 2px;
+            min-height: 2.8rem;
+            padding: 6px 10px;
+            background: #141f2b;
+            border-radius: 60px;
+            margin-bottom: 16px;
+            border: 1px solid #30445c;
+            word-break: break-all;
+            transition: background 0.5s ease;
+        }
+        .keyboard {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: clamp(5px, 1.2vw, 10px) clamp(5px, 1vw, 8px);
+            margin: 16px 0 14px;
+        }
+        .key {
+            background: #263b50;
+            color: #eef5fe;
+            border: none;
+            width: clamp(36px, 8vw, 48px);
+            height: clamp(40px, 8.5vw, 52px);
+            border-radius: 16px;
+            font-size: clamp(1.1rem, 3vw, 1.4rem);
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #0b141f, 0 3px 8px rgba(0,0,0,0.4);
+            transition: 0.06s ease, background 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .key:active { transform: translateY(4px); box-shadow: 0 1px 0 #0b141f; }
+        .key:disabled { opacity: 0.35; transform: translateY(4px); box-shadow: 0 2px 0 #0b141f; pointer-events: none; }
+        .key.wrong { background: #5f3a4a; color: #ffc9d6; }
+        .key.correct { background: #1c6b4a; color: #cbffdb; }
+        body.theme-forest .key { background: #2a4a2a; box-shadow: 0 5px 0 #0a2a0a; }
+        body.theme-ocean .key { background: #1a3a5a; box-shadow: 0 5px 0 #0a1a3a; }
+        body.theme-fire .key { background: #5a2a1a; box-shadow: 0 5px 0 #3a0a0a; }
+        body.theme-space .key { background: #2a1a4a; box-shadow: 0 5px 0 #1a0a3a; }
+        body.theme-rainbow .key { background: #4a1a3a; box-shadow: 0 5px 0 #3a0a2a; }
+
+        .info-panel {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+        .counter {
+            background: #1b2b3d;
+            padding: 8px 18px;
+            border-radius: 40px;
+            color: #d5e4ff;
+            font-weight: 500;
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            border: 1px solid #3f5775;
+        }
+        .counter strong { color: #ffc857; font-size: clamp(1.3rem, 3vw, 1.6rem); margin: 0 4px; }
+        .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+        .btn.reset { background: #4f3f6b; border-color: #8f74b3; }
+        .btn.custom { background: #2a6b5e; border-color: #4d9b88; }
+        .btn.custom.active { background: #c97d3a; border-color: #e8a55a; box-shadow: 0 0 20px rgba(201, 125, 58, 0.3); }
+        .btn.hint-btn { background: #7a6a2a; border-color: #c9a84a; position: relative; }
+        .btn.hint-btn:disabled { opacity: 0.4; transform: translateY(4px); box-shadow: 0 1px 0 #1d3144; pointer-events: none; }
+        .btn.hint-btn .cost { font-size: 0.7rem; opacity: 0.8; }
+        .message-box {
+            text-align: center;
+            font-size: clamp(1.1rem, 3vw, 1.4rem);
+            font-weight: 600;
+            background: #1b293b;
+            padding: 10px 12px;
+            border-radius: 60px;
+            margin: 10px 0 0;
+            color: #d6e5ff;
+            border-left: 6px solid #f7b731;
+            min-height: 3.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .message-box.win { border-left-color: #3acf7a; color: #b3f0cf; }
+        .message-box.lose { border-left-color: #e05a6f; color: #ffc9d0; }
+        .message-box.earn { border-left-color: #f7b731; color: #ffd966; }
+        .message-box.quest { border-left-color: #8a6aba; color: #c9a6ea; }
+        footer { margin-top: 16px; text-align: center; color: #5a7493; font-size: clamp(0.7rem, 2vw, 0.9rem); }
+
+        /* ===== МОДАЛКИ ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            animation: fadeIn 0.25s ease;
+        }
+        .modal-overlay.open { display: flex; }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        .modal {
+            background: #1f2f42;
+            border-radius: 32px;
+            padding: 28px 24px 32px;
+            max-width: 550px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.8);
+            border: 1px solid #4a6688;
+        }
+        .modal h2 { color: #e8edf5; font-size: clamp(1.3rem, 4vw, 1.8rem); margin-bottom: 6px; text-align: center; }
+        .modal .sub { color: #8aacd0; text-align: center; font-size: 0.95rem; margin-bottom: 20px; }
+        .modal label { color: #c5daf5; font-weight: 500; font-size: 0.95rem; display: block; margin-top: 14px; margin-bottom: 4px; }
+        .modal textarea, .modal input {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 16px;
+            border: 1px solid #3f5a78;
+            background: #0f1a26;
+            color: #ecf4ff;
+            font-size: 1rem;
+            font-family: inherit;
+            resize: vertical;
+            transition: 0.2s;
+        }
+        .modal textarea:focus, .modal input:focus { outline: none; border-color: #6a9fd8; box-shadow: 0 0 0 3px rgba(106, 159, 216, 0.2); }
+        .modal textarea { min-height: 100px; }
+        .modal .hint { color: #7e9bbd; font-size: 0.8rem; margin-top: 4px; }
+        .modal .modal-buttons { display: flex; gap: 12px; margin-top: 22px; flex-wrap: wrap; }
+        .modal .modal-buttons .btn { flex: 1; min-width: 100px; justify-content: center; text-align: center; }
+        .modal .modal-buttons .btn.cancel { background: #4a3f5a; border-color: #6a5a7a; }
+        .modal .modal-buttons .btn.save { background: #2a7a5e; border-color: #4d9b88; }
+        .modal .modal-buttons .btn.buy { background: #7a5a2a; border-color: #c9a84a; }
+        .modal .modal-buttons .btn.buy-coin { background: #2a6b5e; border-color: #4d9b88; }
+        .modal .modal-buttons .btn.buy-rub { background: #6a3a4a; border-color: #9a5a6a; }
+        .modal .modal-buttons .btn.owned { background: #2a4a3a; border-color: #4a7a5a; opacity: 0.6; cursor: default; }
+        .modal .modal-buttons .btn.owned:active { transform: none; box-shadow: 0 5px 0 #1d3144; }
+        .modal .modal-buttons .btn.activate { background: #4a6a3a; border-color: #6a9a5a; }
+        .modal .word-count { color: #8aacd0; text-align: center; margin-top: 10px; font-size: 0.9rem; }
+
+        .custom-list {
+            margin-top: 12px;
+            max-height: 120px;
+            overflow-y: auto;
+            background: #0f1a26;
+            border-radius: 12px;
+            padding: 8px 12px;
+            border: 1px solid #2f4a68;
+        }
+        .custom-list .item {
+            color: #c5daf5;
+            padding: 4px 0;
+            border-bottom: 1px solid #1f3144;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .custom-list .item:last-child { border-bottom: none; }
+        .custom-list .item .del { color: #d97a8a; cursor: pointer; font-weight: 700; padding: 0 6px; background: none; border: none; font-size: 1rem; }
+        .custom-list .item .del:hover { color: #ff5a6a; }
+        .custom-list .empty { color: #5a7493; text-align: center; padding: 12px 0; font-style: italic; }
+
+        /* ===== МАГАЗИН ===== */
+        .shop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+        .shop-item {
+            background: #0f1a26;
+            border-radius: 16px;
+            padding: 14px 12px;
+            border: 2px solid #2f4a68;
+            text-align: center;
+            transition: 0.2s;
+        }
+        .shop-item .icon { font-size: 2rem; }
+        .shop-item .name { color: #e8edf5; font-weight: 600; font-size: 0.95rem; margin: 4px 0; }
+        .shop-item .desc { color: #8aacd0; font-size: 0.75rem; margin-bottom: 8px; }
+        .shop-item .price { color: #ffd966; font-weight: 600; font-size: 0.9rem; }
+        .shop-item .price.rub-price { color: #7ecf8a; }
+        .shop-item .btn { width: 100%; padding: 6px 12px; font-size: 0.8rem; margin-top: 6px; }
+        .shop-item .btn.owned { background: #2a4a3a; border-color: #4a7a5a; opacity: 0.6; cursor: default; }
+        .shop-item .btn.owned:active { transform: none; box-shadow: 0 5px 0 #1d3144; }
+        .shop-item .btn.buy-coin { background: #2a6b5e; border-color: #4d9b88; }
+        .shop-item .btn.buy-rub { background: #6a3a4a; border-color: #9a5a6a; }
+        .shop-item .btn.activate { background: #4a6a3a; border-color: #6a9a5a; }
+        .shop-item.current { border-color: #f7b731; box-shadow: 0 0 20px rgba(247, 183, 49, 0.2); }
+        .rub-balance { text-align: center; color: #7ecf8a; font-size: 1.1rem; margin: 8px 0 4px; padding: 6px; background: #0f1a26; border-radius: 40px; border: 1px solid #4a7a5a; }
+
+        /* ===== ЗАДАНИЯ ===== */
+        .quest-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 12px 0;
+        }
+        .quest-item {
+            background: #0f1a26;
+            border-radius: 16px;
+            padding: 14px 16px;
+            border: 2px solid #2f4a68;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            transition: 0.2s;
+        }
+        .quest-item .info { flex: 1; }
+        .quest-item .info .qname { color: #e8edf5; font-weight: 600; font-size: 0.95rem; }
+        .quest-item .info .qdesc { color: #8aacd0; font-size: 0.8rem; }
+        .quest-item .info .qprogress { color: #ffd966; font-size: 0.8rem; margin-top: 4px; }
+        .quest-item .info .qprogress .bar {
+            display: inline-block;
+            height: 6px;
+            background: #1b293b;
+            border-radius: 4px;
+            overflow: hidden;
+            width: 100px;
+            vertical-align: middle;
+            margin-left: 6px;
+        }
+        .quest-item .info .qprogress .bar .fill {
+            height: 100%;
+            background: #f7b731;
+            border-radius: 4px;
+            transition: width 0.3s;
+        }
+        .quest-item .reward {
+            color: #ffd966;
+            font-weight: 600;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+        .quest-item .btn {
+            padding: 4px 14px;
+            font-size: 0.8rem;
+            min-width: 70px;
+        }
+        .quest-item .btn.claimed { background: #2a4a3a; border-color: #4a7a5a; opacity: 0.5; cursor: default; }
+        .quest-item .btn.claimed:active { transform: none; box-shadow: 0 5px 0 #1d3144; }
+        .quest-item.completed { border-color: #f7b731; }
+        .quest-item .btn.ready { background: #7a6a2a; border-color: #c9a84a; animation: pulseGlow 1.2s infinite; }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 10px rgba(247, 183, 49, 0.2); }
+            50% { box-shadow: 0 0 25px rgba(247, 183, 49, 0.5); }
+        }
+
+        .quest-progress-bar {
+            background: #1b293b;
+            border-radius: 40px;
+            padding: 6px 16px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .quest-progress-bar .text { color: #a1bbd9; font-size: 0.9rem; }
+        .quest-progress-bar .text strong { color: #ffd966; }
+        .quest-progress-bar .mini-bar {
+            flex: 1;
+            height: 8px;
+            background: #0f1a26;
+            border-radius: 4px;
+            overflow: hidden;
+            min-width: 60px;
+        }
+        .quest-progress-bar .mini-bar .fill {
+            height: 100%;
+            background: #f7b731;
+            border-radius: 4px;
+            transition: width 0.5s;
+        }
+
+        @media (max-width: 480px) {
+            .game-container { padding: 14px 12px 20px; border-radius: 24px; }
+            .modal { padding: 20px 16px 24px; }
+            .key { width: 32px; height: 36px; font-size: 0.95rem; border-radius: 12px; }
+            .word-area { padding: 12px 8px 10px; letter-spacing: 3px; }
+            .btn { padding: 8px 14px; font-size: 0.85rem; }
+            .info-panel { gap: 8px; }
+            .counter { padding: 6px 14px; font-size: 0.9rem; }
+            .top-bar { gap: 6px; }
+            .shop-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+            .shop-item { padding: 10px 8px; }
+            .shop-item .icon { font-size: 1.5rem; }
+            .quest-item { flex-wrap: wrap; }
+            .quest-item .btn { min-width: 60px; padding: 4px 10px; }
+            .currency-display .timer { font-size: 0.6rem; padding: 1px 6px; }
+            .question-area .difficulty { font-size: 0.6rem; padding: 1px 8px; }
+        }
+        @media (max-width: 380px) {
+            .key { width: 28px; height: 32px; font-size: 0.8rem; }
+            .keyboard { gap: 4px; }
+            .shop-grid { grid-template-columns: 1fr; }
+        }
+        @media (min-width: 768px) {
+            .key:hover { background: #32506a; transform: translateY(-2px); }
+            .key:active { transform: translateY(4px); }
+            .btn:hover { filter: brightness(1.15); }
+            .shop-item:hover { border-color: #6a9fd8; }
+            .quest-item:hover { border-color: #6a9fd8; }
+        }
+        @media (hover: none) {
+            .key:hover { background: #263b50; transform: none; }
+            .btn:hover { filter: none; }
+            .shop-item:hover { border-color: #2f4a68; }
+            .quest-item:hover { border-color: #2f4a68; }
+        }
+    </style>
+</head>
+<body>
+<div class="game-container">
+    <h1>
+        🕊️ Виселица
+        <span>👥 компания</span>
+    </h1>
+
+    <div class="top-bar">
+        <div class="currency-display" id="currencyDisplay">
+            <span class="coin">🪙</span>
+            <span class="amount" id="currencyAmount">0</span>
+            <span style="margin-left:8px;color:#7ecf8a;">|</span>
+            <span style="color:#7ecf8a;font-size:clamp(0.9rem,2vw,1.1rem);">₽</span>
+            <span class="amount rub" id="rubAmount">0</span>
+            <span class="timer" id="rubTimer">+5₽ через 60с</span>
+        </div>
+        <div class="btn-group-top">
+            <button class="btn quest-btn" id="questBtn">📜 Задания</button>
+            <button class="btn shop-btn" id="shopBtn">🏪 Магазин</button>
+            <button class="btn hint-btn" id="hintBtn">
+                💡 <span class="cost">(50🪙)</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="hangman-display">
+        <svg class="hangman-svg" viewBox="0 0 200 200" height="auto" width="100%">
+            <line x1="30" y1="180" x2="170" y2="180" stroke="#8aa3c9" stroke-width="5" stroke-linecap="round"/>
+            <line x1="50" y1="180" x2="50" y2="20" stroke="#8aa3c9" stroke-width="5" stroke-linecap="round"/>
+            <line x1="48" y1="20" x2="130" y2="20" stroke="#8aa3c9" stroke-width="5" stroke-linecap="round"/>
+            <line x1="130" y1="20" x2="130" y2="45" stroke="#8aa3c9" stroke-width="5" stroke-linecap="round"/>
+            <line id="rope" x1="130" y1="45" x2="130" y2="60" stroke="#c9b896" stroke-width="3" stroke-linecap="round" />
+            <circle id="head" cx="130" cy="75" r="16" fill="none" stroke="#f0e6d0" stroke-width="4" opacity="0"/>
+            <line id="body" x1="130" y1="91" x2="130" y2="130" stroke="#f0e6d0" stroke-width="4" opacity="0"/>
+            <line id="left-arm" x1="130" y1="105" x2="105" y2="125" stroke="#f0e6d0" stroke-width="4" opacity="0"/>
+            <line id="right-arm" x1="130" y1="105" x2="155" y2="125" stroke="#f0e6d0" stroke-width="4" opacity="0"/>
+            <line id="left-leg" x1="130" y1="130" x2="110" y2="165" stroke="#f0e6d0" stroke-width="4" opacity="0"/>
+            <line id="right-leg" x1="130" y1="130" x2="150" y2="165" stroke="#f0e6d0" stroke-width="4" opacity="0"/>
+        </svg>
+    </div>
+
+    <div class="question-area" id="questionArea">
+        <span class="label">❓ Вопрос</span>
+        <span class="question-text" id="questionText">Загружаем...</span>
+        <span class="difficulty easy" id="difficultyBadge">ЛЁГКИЙ</span>
+    </div>
+
+    <div class="word-area" id="wordDisplay">_ _ _ _ _</div>
+    <div class="letters-guessed" id="guessedLetters">⚡</div>
+
+    <div class="keyboard" id="keyboardContainer"></div>
+
+    <div class="info-panel">
+        <div class="counter">❌ <strong id="errorCounter">0</strong> / 6</div>
+        <div class="btn-group">
+            <button class="btn custom" id="customModeBtn">✏️ Свои слова</button>
+            <button class="btn reset" id="resetGameBtn">🔄 Новое</button>
+        </div>
+    </div>
+
+    <div id="messageBox" class="message-box">💡 Угадайте слово по буквам</div>
+    <footer>👫 Один играет — компания подсказывает</footer>
+</div>
+
+<!-- ===== МОДАЛКИ ===== -->
+<div class="modal-overlay" id="customModal">
+    <div class="modal">
+        <h2>✏️ Свои слова</h2>
+        <div class="sub">Добавьте свои слова с вопросами для компании</div>
+        <label>Слово (одно)</label>
+        <input type="text" id="customWordInput" placeholder="Например: КОСМОС" maxlength="30">
+        <label>Вопрос-подсказка</label>
+        <input type="text" id="customQuestionInput" placeholder="Например: Бескрайнее пространство">
+        <label>Сложность</label>
+        <select id="customDifficultySelect" style="width:100%;padding:12px 16px;border-radius:16px;border:1px solid #3f5a78;background:#0f1a26;color:#ecf4ff;font-size:1rem;">
+            <option value="easy">🟢 Лёгкий</option>
+            <option value="medium">🟡 Средний</option>
+            <option value="hard">🔴 Сложный</option>
+        </select>
+        <button class="btn save" id="addCustomBtn" style="margin-top:12px; width:100%;">➕ Добавить слово</button>
+        <label style="margin-top:16px;">Мои слова (<span id="customCount">0</span>)</label>
+        <div class="custom-list" id="customListContainer"><div class="empty">Пока нет своих слов</div></div>
+        <label style="margin-top:12px;">Или вставьте сразу много (слово:вопрос:сложность)</label>
+        <textarea id="customBulkInput" placeholder="КОСМОС:Бескрайнее пространство:hard&#10;ПИЦЦА:Любимая еда всех:easy&#10;РОБОТ:Железный помощник:medium"></textarea>
+        <div class="modal-buttons">
+            <button class="btn cancel" id="closeModalBtn">Закрыть</button>
+            <button class="btn save" id="applyCustomBtn">✅ Применить</button>
+        </div>
+        <div class="word-count" id="statusMessage">Используйте свои слова в игре</div>
+    </div>
+</div>
+
+<!-- ===== МОДАЛКА МАГАЗИНА ===== -->
+<div class="modal-overlay" id="shopModal">
+    <div class="modal">
+        <h2>🏪 Магазин</h2>
+        <div class="sub">Покупайте темы за монеты или донатьте за рубли!</div>
+        <div class="rub-balance">💰 Ваш баланс: <strong id="shopRubBalance">0</strong> ₽</div>
+        <h3 style="color:#ffd966;margin:12px 0 8px;font-size:1rem;">🎨 Темы (🪙 монеты)</h3>
+        <div class="shop-grid" id="shopThemesGrid"></div>
+        <h3 style="color:#7ecf8a;margin:12px 0 8px;font-size:1rem;">💎 Донат-предметы (₽ рубли)</h3>
+        <div class="shop-grid" id="shopRubGrid"></div>
+        <div class="modal-buttons">
+            <button class="btn cancel" id="closeShopBtn">Закрыть</button>
+        </div>
+        <div class="word-count" id="shopStatus">Добро пожаловать в магазин!</div>
+    </div>
+</div>
+
+<!-- ===== МОДАЛКА ЗАДАНИЙ ===== -->
+<div class="modal-overlay" id="questModal">
+    <div class="modal">
+        <h2>📜 Задания</h2>
+        <div class="sub">Выполняйте задания и получайте награды!</div>
+        <div class="quest-progress-bar">
+            <span class="text">🎯 Выполнено: <strong id="questCompletedCount">0</strong> / <span id="questTotalCount">0</span></span>
+            <div class="mini-bar">
+                <div class="fill" id="questProgressFill" style="width:0%"></div>
+            </div>
+        </div>
+        <div class="quest-grid" id="questGrid"></div>
+        <div class="modal-buttons">
+            <button class="btn cancel" id="closeQuestBtn">Закрыть</button>
+        </div>
+        <div class="word-count" id="questStatus">Выполняйте задания каждый день!</div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ===== БАЗА СЛОВ С УРОВНЯМИ СЛОЖНОСТИ =====
+        const DEFAULT_WORDS = [
+            // ===== ЛЁГКИЕ (easy) =====
+            { word: "АВТОМОБИЛЬ", question: "На чём ездит большинство людей?", difficulty: "easy" },
+            { word: "ВЕЛОСИПЕД", question: "У него два колеса и педали", difficulty: "easy" },
+            { word: "САМОЛЁТ", question: "Железная птица, покорившая небо", difficulty: "easy" },
+            { word: "ТЕЛЕФОН", question: "Без него сейчас никуда", difficulty: "easy" },
+            { word: "КОМПЬЮТЕР", question: "Умная машина для работы и игр", difficulty: "easy" },
+            { word: "ШОКОЛАД", question: "Лакомство, которое любят все", difficulty: "easy" },
+            { word: "МОРОЖЕНОЕ", question: "Холодное лакомство в вафельном рожке", difficulty: "easy" },
+            { word: "ПИЦЦА", question: "Круглая итальянская радость", difficulty: "easy" },
+            { word: "ЛИМОНАД", question: "Прохладный напиток из цитрусов", difficulty: "easy" },
+            { word: "СЛОН", question: "Самый крупный сухопутный зверь", difficulty: "easy" },
+            { word: "ЖИРАФ", question: "Самый высокий на планете", difficulty: "easy" },
+            { word: "ТИГР", question: "Полосатый хищник из Азии", difficulty: "easy" },
+            { word: "ПАНДА", question: "Чёрно-белый мишка из Китая", difficulty: "easy" },
+            { word: "ДЕЛЬФИН", question: "Умный морской друг человека", difficulty: "easy" },
+            { word: "МОСКВА", question: "Столица России", difficulty: "easy" },
+            { word: "ПАРИЖ", question: "Город Эйфелевой башни", difficulty: "easy" },
+            { word: "ЛОНДОН", question: "Город Биг-Бена и туманов", difficulty: "easy" },
+            { word: "ТОКИО", question: "Где цветёт сакура и неоновые огни", difficulty: "easy" },
+            { word: "НОВЫЙГОД", question: "Праздник с ёлкой и подарками", difficulty: "easy" },
+            { word: "ДЕНЬРОЖДЕНИЯ", question: "Твой личный праздник раз в год", difficulty: "easy" },
+
+            // ===== СРЕДНИЕ (medium) =====
+            { word: "БИБЛИОТЕКА", question: "Где хранятся тысячи книг? Там тишина и запах бумаги", difficulty: "medium" },
+            { word: "ГОРИЗОНТ", question: "Где небо целуется с землёй?", difficulty: "medium" },
+            { word: "ДРЕВЕСИНА", question: "Что остаётся от дерева после того, как его срубили?", difficulty: "medium" },
+            { word: "ЗЕРКАЛО", question: "Кто отражает всё, но сам ничего не видит?", difficulty: "medium" },
+            { word: "ЛЕГЕНДА", question: "История, в которую хочется верить, даже если она не доказана", difficulty: "medium" },
+            { word: "МОЛНИЯ", question: "Что сверкает в небе во время грозы и не боится дождя?", difficulty: "medium" },
+            { word: "ОБЛАКО", question: "Белая вата в небе, которая плывёт без ног", difficulty: "medium" },
+            { word: "ПРИКЛЮЧЕНИЕ", question: "Что ищут смелые путешественники, уходя в неизведанные дали?", difficulty: "medium" },
+            { word: "РАДОСТЬ", question: "Чувство, когда всё хорошо, даже если солнце не светит", difficulty: "medium" },
+            { word: "ФАНТАЗИЯ", question: "Что помогает придумывать миры, которых нет на карте?", difficulty: "medium" },
+            { word: "ЭНЦИКЛОПЕДИЯ", question: "Книга, в которой есть ответы на всё, кроме главного вопроса", difficulty: "medium" },
+            { word: "ПУСТЫНЯ", question: "Где пески простираются до горизонта, а воды почти нет?", difficulty: "medium" },
+            { word: "ВУЛКАН", question: "Гора, которая дышит огнём и не спит никогда", difficulty: "medium" },
+            { word: "ОКЕАН", question: "Огромный водный простор, где живут киты и тайны", difficulty: "medium" },
+            { word: "РАДУГА", question: "Семицветная дуга, которую рисует дождь и солнце", difficulty: "medium" },
+            { word: "СКУЛЬПТУРА", question: "Искусство, которое можно обойти вокруг и потрогать", difficulty: "medium" },
+            { word: "ТЕАТР", question: "Где актёры оживают на сцене, а зрители замирают", difficulty: "medium" },
+            { word: "МИКРОСКОП", question: "Что позволяет увидеть то, что не видно глазу?", difficulty: "medium" },
+            { word: "ГЛОБУС", question: "Маленькая круглая Земля, которая помещается на столе", difficulty: "medium" },
+            { word: "ДРАКОН", question: "Огнедышащий ящер из легенд, который охраняет сокровища", difficulty: "medium" },
+
+            // ===== СЛОЖНЫЕ (hard) =====
+            { word: "ЖЕЛЕЗОБЕТОН", question: "Из чего сделаны мосты и небоскрёбы? Союз металла и камня", difficulty: "hard" },
+            { word: "ИЗОБРАЖЕНИЕ", question: "То, что висит на стене и рассказывает историю без слов", difficulty: "hard" },
+            { word: "НАСТОЯЩИЙ", question: "Противоположность поддельному, то, чему можно верить", difficulty: "hard" },
+            { word: "ЧЕЛОВЕК", question: "Кто задаёт вопросы, ищет ответы и строит города?", difficulty: "hard" },
+            { word: "ЕДИНОРОГ", question: "Кто бежит по радуге с рогом, полным магии?", difficulty: "hard" },
+            { word: "ЩЕБЕТ", question: "Утренняя песня без слов, которую поют пернатые хоры", difficulty: "hard" },
+            { word: "ЮНОСТЬ", question: "Время, когда мечты кажутся реальнее, чем реальность", difficulty: "hard" },
+            { word: "ФОТОГРАФ", question: "Кто ловит моменты и замораживает время?", difficulty: "hard" },
+            { word: "АРХИТЕКТОР", question: "Кто рисует дома и города на бумаге, а потом их строят?", difficulty: "hard" },
+            { word: "ЖУРНАЛИСТ", question: "Кто ищет правду и пишет её на бумаге или в сети?", difficulty: "hard" },
+            { word: "БАЛЕТ", question: "Искусство, где танцоры говорят на языке движений без слов", difficulty: "hard" },
+            { word: "ОПЕРА", question: "Музыкальный спектакль, где поют сердцем и душой", difficulty: "hard" },
+            { word: "АСТЕРОИД", question: "Камень, который летит в космосе и не боится ничего", difficulty: "hard" },
+            { word: "КОМЕТА", question: "Ледяной странник с хвостом, который появляется раз в столетие", difficulty: "hard" },
+            { word: "ДЖИНН", question: "Кто живёт в лампе и исполняет желания, но не всё так просто?", difficulty: "hard" },
+            { word: "РУСАЛКА", question: "Кто поёт в море и манит моряков в глубину?", difficulty: "hard" },
+            { word: "ГНОМ", question: "Маленький бородатый хранитель подземных сокровищ", difficulty: "hard" },
+            { word: "ПЛАВАНИЕ", question: "Спорт, в котором главное — не утонуть и прийти первым", difficulty: "hard" },
+            { word: "ПАСХА", question: "Праздник, когда яйца становятся цветными, а сердца — добрее", difficulty: "hard" },
+            { word: "СОЛНЦЕ", question: "Звезда, которая даёт нам жизнь, но на неё нельзя смотреть", difficulty: "hard" },
+            { word: "ЗЕМЛЯ", question: "Планета, на которой есть жизнь, вода и мы", difficulty: "hard" },
+            { word: "ВОЗДУХ", question: "То, что нас окружает, но мы этого не видим, без чего мы умрём", difficulty: "hard" },
+            { word: "ОГОНЬ", question: "Что даёт тепло и свет, но если не контролировать — уничтожает?", difficulty: "hard" },
+            { word: "ЛЁД", question: "Твёрдая вода, которая скользкая и холодная, как зима", difficulty: "hard" },
+            { word: "ВЕТЕР", question: "Невидимый странник, который срывает листья и гонит облака", difficulty: "hard" },
+            { word: "СНЕГ", question: "Белые хлопья, которые падают с неба и тают на ладони", difficulty: "hard" },
+            { word: "ДОЖДЬ", question: "Слёзы неба, которые поливают землю и заставляют нас прятаться", difficulty: "hard" },
+            { word: "ЛУНА", question: "Спутник Земли, который светит ночью и управляет приливами", difficulty: "hard" },
+            { word: "ЗВЁЗДЫ", question: "Огни в ночном небе, которые на самом деле — далёкие солнца", difficulty: "hard" }
+        ];
+
+        // ===== ТЕМЫ =====
+        const THEMES = [
+            { id: 'default', name: '🌙 Классика', desc: 'Стандартная тема', price: 0, category: 'coin' },
+            { id: 'forest', name: '🌿 Лес', desc: 'Зелёная атмосфера', price: 100, category: 'coin' },
+            { id: 'ocean', name: '🌊 Океан', desc: 'Глубины синего', price: 150, category: 'coin' },
+            { id: 'fire', name: '🔥 Огонь', desc: 'Горячий стиль', price: 200, category: 'coin' },
+            { id: 'space', name: '🚀 Космос', desc: 'Бесконечность', price: 300, category: 'coin' },
+            { id: 'rainbow', name: '🌈 Радуга', desc: 'Яркие краски', price: 500, category: 'coin' }
+        ];
+
+        // ===== ДОНАТ-ПРЕДМЕТЫ =====
+        const RUB_ITEMS = [
+            { id: 'rub_50', name: '💎 50 монет', desc: '+50 🪙 к балансу', price: 0.50, category: 'rub', icon: '🪙' },
+            { id: 'rub_150', name: '💎 150 монет', desc: '+150 🪙 к балансу', price: 1.00, category: 'rub', icon: '🪙' },
+            { id: 'rub_400', name: '💎 400 монет', desc: '+400 🪙 к балансу', price: 2.50, category: 'rub', icon: '🪙' },
+            { id: 'rub_1000', name: '💎 1000 монет', desc: '+1000 🪙 к балансу', price: 5.00, category: 'rub', icon: '🪙' },
+            { id: 'rub_vip', name: '👑 VIP-статус', desc: 'Бесплатные подсказки на 10 игр', price: 10.00, category: 'rub', icon: '👑' }
+        ];
+
+        // ===== ЗАДАНИЯ =====
+        const QUEST_TEMPLATES = [
+            { id: 'win_3', name: '🏆 Победитель', desc: 'Выиграйте 3 игры', target: 3, reward: 30, icon: '🏆' },
+            { id: 'win_5', name: '🏅 Чемпион', desc: 'Выиграйте 5 игр', target: 5, reward: 50, icon: '🏅' },
+            { id: 'win_10', name: '👑 Легенда', desc: 'Выиграйте 10 игр', target: 10, reward: 100, icon: '👑' },
+            { id: 'hint_3', name: '💡 Стратег', desc: 'Используйте подсказку 3 раза', target: 3, reward: 25, icon: '💡' },
+            { id: 'hint_5', name: '🧠 Мастер', desc: 'Используйте подсказку 5 раз', target: 5, reward: 40, icon: '🧠' },
+            { id: 'streak_3', name: '🔥 Серия', desc: 'Выиграйте 3 игры подряд', target: 3, reward: 35, icon: '🔥' },
+            { id: 'streak_5', name: '⚡ Неуязвимый', desc: 'Выиграйте 5 игр подряд', target: 5, reward: 60, icon: '⚡' },
+            { id: 'no_mistakes', name: '🎯 Снайпер', desc: 'Выиграйте игру без ошибок', target: 1, reward: 20, icon: '🎯' },
+            { id: 'words_5', name: '📚 Эрудит', desc: 'Отгадайте 5 слов', target: 5, reward: 25, icon: '📚' },
+            { id: 'words_10', name: '📖 Книголюб', desc: 'Отгадайте 10 слов', target: 10, reward: 45, icon: '📖' },
+            { id: 'custom_3', name: '✏️ Творец', desc: 'Добавьте 3 своих слова', target: 3, reward: 20, icon: '✏️' },
+            { id: 'shop_1', name: '🛒 Покупатель', desc: 'Купите что-то в магазине', target: 1, reward: 15, icon: '🛒' }
+        ];
+
+        // ===== СОСТОЯНИЕ =====
+        let wordPool = [];
+        let customWords = [];
+        let useCustomOnly = false;
+        let currentWord = '';
+        let currentQuestion = '';
+        let currentDifficulty = 'easy';
+        let guessedLetters = [];
+        let remainingErrors = 6;
+        let gameOver = false;
+        let currency = 0;
+        let rubBalance = 0;
+        let ownedThemes = new Set(['default']);
+        let currentTheme = 'default';
+        let vipActive = false;
+        let vipGamesLeft = 0;
+        const HINT_COST = 50;
+
+        let questStats = {
+            wins: 0,
+            hintsUsed: 0,
+            streak: 0,
+            bestStreak: 0,
+            totalWords: 0,
+            noMistakeGames: 0,
+            customWordsAdded: 0,
+            shopPurchases: 0
+        };
+
+        let quests = [];
+        let claimedQuests = new Set();
+
+        let rubTimer = 60;
+        let rubInterval = null;
+
+        // DOM
+        const wordDisplay = document.getElementById('wordDisplay');
+        const guessedLettersSpan = document.getElementById('guessedLetters');
+        const errorCounter = document.getElementById('errorCounter');
+        const messageBox = document.getElementById('messageBox');
+        const keyboardContainer = document.getElementById('keyboardContainer');
+        const resetBtn = document.getElementById('resetGameBtn');
+        const questionText = document.getElementById('questionText');
+        const difficultyBadge = document.getElementById('difficultyBadge');
+        const customModeBtn = document.getElementById('customModeBtn');
+        const currencyAmount = document.getElementById('currencyAmount');
+        const rubAmount = document.getElementById('rubAmount');
+        const rubTimerEl = document.getElementById('rubTimer');
+        const hintBtn = document.getElementById('hintBtn');
+        const shopBtn = document.getElementById('shopBtn');
+        const questBtn = document.getElementById('questBtn');
+
+        const customModal = document.getElementById('customModal');
+        const shopModal = document.getElementById('shopModal');
+        const questModal = document.getElementById('questModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const closeShopBtn = document.getElementById('closeShopBtn');
+        const closeQuestBtn = document.getElementById('closeQuestBtn');
+        const addCustomBtn = document.getElementById('addCustomBtn');
+        const applyCustomBtn = document.getElementById('applyCustomBtn');
+        const customWordInput = document.getElementById('customWordInput');
+        const customQuestionInput = document.getElementById('customQuestionInput');
+        const customDifficultySelect = document.getElementById('customDifficultySelect');
+        const customBulkInput = document.getElementById('customBulkInput');
+        const customListContainer = document.getElementById('customListContainer');
+        const customCount = document.getElementById('customCount');
+        const statusMessage = document.getElementById('statusMessage');
+        const shopStatus = document.getElementById('shopStatus');
+        const shopThemesGrid = document.getElementById('shopThemesGrid');
+        const shopRubGrid = document.getElementById('shopRubGrid');
+        const shopRubBalance = document.getElementById('shopRubBalance');
+        const questGrid = document.getElementById('questGrid');
+        const questStatus = document.getElementById('questStatus');
+        const questCompletedCount = document.getElementById('questCompletedCount');
+        const questTotalCount = document.getElementById('questTotalCount');
+        const questProgressFill = document.getElementById('questProgressFill');
+
+        const parts = {
+            rope: document.getElementById('rope'),
+            head: document.getElementById('head'),
+            body: document.getElementById('body'),
+            leftArm: document.getElementById('left-arm'),
+            rightArm: document.getElementById('right-arm'),
+            leftLeg: document.getElementById('left-leg'),
+            rightLeg: document.getElementById('right-leg')
+        };
+
+        // ===== ТАЙМЕР РУБЛЕЙ =====
+        function startRubTimer() {
+            if (rubInterval) clearInterval(rubInterval);
+            rubTimer = 60;
+            updateRubTimerDisplay();
+            rubInterval = setInterval(function() {
+                rubTimer--;
+                if (rubTimer <= 0) {
+                    rubBalance += 5;
+                    saveAllData();
+                    updateCurrencyDisplay();
+                    setMessage(`💰 +5 ₽ (баланс: ${rubBalance.toFixed(2)} ₽)`, 'earn');
+                    rubTimer = 60;
+                }
+                updateRubTimerDisplay();
+            }, 1000);
+        }
+
+        function updateRubTimerDisplay() {
+            if (rubTimerEl) {
+                rubTimerEl.textContent = `+5₽ через ${rubTimer}с`;
+            }
+        }
+
+        // ===== ЗАГРУЗКА/СОХРАНЕНИЕ =====
+        function loadAllData() {
+            try {
+                const data = localStorage.getItem('hangman_data');
+                if (data) {
+                    const parsed = JSON.parse(data);
+                    currency = parsed.currency || 0;
+                    rubBalance = parsed.rubBalance || 0;
+                    ownedThemes = new Set(parsed.ownedThemes || ['default']);
+                    currentTheme = parsed.currentTheme || 'default';
+                    customWords = parsed.customWords || [];
+                    vipActive = parsed.vipActive || false;
+                    vipGamesLeft = parsed.vipGamesLeft || 0;
+                    questStats = parsed.questStats || { wins: 0, hintsUsed: 0, streak: 0, bestStreak: 0, totalWords: 0, noMistakeGames: 0, customWordsAdded: 0, shopPurchases: 0 };
+                    claimedQuests = new Set(parsed.claimedQuests || []);
+                    if (parsed.rubTimer !== undefined) {
+                        rubTimer = parsed.rubTimer;
+                    }
+                }
+            } catch { 
+                currency = 0;
+                rubBalance = 0;
+                ownedThemes = new Set(['default']);
+                currentTheme = 'default';
+                customWords = [];
+                vipActive = false;
+                vipGamesLeft = 0;
+                questStats = { wins: 0, hintsUsed: 0, streak: 0, bestStreak: 0, totalWords: 0, noMistakeGames: 0, customWordsAdded: 0, shopPurchases: 0 };
+                claimedQuests = new Set();
+                rubTimer = 60;
+            }
+            if (!ownedThemes.has('default')) ownedThemes.add('default');
+            initQuests();
+            applyTheme(currentTheme);
+            updateCurrencyDisplay();
+            startRubTimer();
+        }
+
+        function saveAllData() {
+            try {
+                localStorage.setItem('hangman_data', JSON.stringify({
+                    currency: currency,
+                    rubBalance: rubBalance,
+                    ownedThemes: Array.from(ownedThemes),
+                    currentTheme: currentTheme,
+                    customWords: customWords,
+                    vipActive: vipActive,
+                    vipGamesLeft: vipGamesLeft,
+                    questStats: questStats,
+                    claimedQuests: Array.from(claimedQuests),
+                    rubTimer: rubTimer
+                }));
+            } catch {}
+        }
+
+        // ===== ЗАДАНИЯ =====
+        function initQuests() {
+            quests = QUEST_TEMPLATES.map(t => {
+                const progress = getQuestProgress(t.id);
+                const completed = progress >= t.target;
+                return { ...t, progress, completed };
+            });
+        }
+
+        function getQuestProgress(questId) {
+            switch(questId) {
+                case 'win_3': return Math.min(questStats.wins, 3);
+                case 'win_5': return Math.min(questStats.wins, 5);
+                case 'win_10': return Math.min(questStats.wins, 10);
+                case 'hint_3': return Math.min(questStats.hintsUsed, 3);
+                case 'hint_5': return Math.min(questStats.hintsUsed, 5);
+                case 'streak_3': return Math.min(questStats.bestStreak, 3);
+                case 'streak_5': return Math.min(questStats.bestStreak, 5);
+                case 'no_mistakes': return Math.min(questStats.noMistakeGames, 1);
+                case 'words_5': return Math.min(questStats.totalWords, 5);
+                case 'words_10': return Math.min(questStats.totalWords, 10);
+                case 'custom_3': return Math.min(questStats.customWordsAdded, 3);
+                case 'shop_1': return Math.min(questStats.shopPurchases, 1);
+                default: return 0;
+            }
+        }
+
+        function checkQuests() {
+            let updated = false;
+            quests.forEach(q => {
+                const progress = getQuestProgress(q.id);
+                if (progress !== q.progress) {
+                    q.progress = progress;
+                    q.completed = progress >= q.target;
+                    updated = true;
+                }
+            });
+            if (updated) {
+                saveAllData();
+                if (questModal.classList.contains('open')) {
+                    renderQuests();
+                }
+            }
+        }
+
+        function claimQuest(questId) {
+            if (claimedQuests.has(questId)) return;
+            const quest = quests.find(q => q.id === questId);
+            if (!quest || !quest.completed) return;
+            claimedQuests.add(questId);
+            currency += quest.reward;
+            saveAllData();
+            updateCurrencyDisplay();
+            renderQuests();
+            setMessage(`✅ Задание "${quest.name}" выполнено! +${quest.reward}🪙`, 'quest');
+        }
+
+        function renderQuests() {
+            const completed = quests.filter(q => q.completed && claimedQuests.has(q.id)).length;
+            const total = quests.length;
+            questCompletedCount.textContent = completed;
+            questTotalCount.textContent = total;
+            questProgressFill.style.width = total > 0 ? (completed / total * 100) + '%' : '0%';
+
+            questGrid.innerHTML = '';
+            quests.forEach(q => {
+                const isClaimed = claimedQuests.has(q.id);
+                const isCompleted = q.completed;
+                const div = document.createElement('div');
+                div.className = 'quest-item' + (isCompleted && !isClaimed ? ' completed' : '');
+                div.innerHTML = `
+                    <div class="info">
+                        <div class="qname">${q.icon || '📌'} ${q.name}</div>
+                        <div class="qdesc">${q.desc}</div>
+                        <div class="qprogress">
+                            ${q.progress} / ${q.target}
+                            <span class="bar"><span class="fill" style="width:${Math.min(100, (q.progress/q.target)*100)}%"></span></span>
+                        </div>
+                    </div>
+                    <div class="reward">+${q.reward}🪙</div>
+                    <button class="btn ${isClaimed ? 'claimed' : (isCompleted ? 'ready' : '')}" 
+                            data-quest="${q.id}" 
+                            ${isClaimed ? 'disabled' : ''}>
+                        ${isClaimed ? '✅ Получено' : (isCompleted ? '🎁 Забрать' : '⏳ В процессе')}
+                    </button>
+                `;
+                questGrid.appendChild(div);
+
+                const btn = div.querySelector('button');
+                if (isCompleted && !isClaimed) {
+                    btn.addEventListener('click', function() {
+                        claimQuest(q.id);
+                    });
+                }
+            });
+
+            const totalCompleted = quests.filter(q => q.completed && claimedQuests.has(q.id)).length;
+            if (totalCompleted === total && total > 0) {
+                questStatus.textContent = '🎉 Все задания выполнены! Ты настоящий чемпион!';
+            } else {
+                questStatus.textContent = `📜 Выполнено ${totalCompleted} из ${total} заданий`;
+            }
+        }
+
+        // ===== ТЕМЫ =====
+        function applyTheme(themeId) {
+            document.body.className = '';
+            if (themeId !== 'default') {
+                document.body.classList.add('theme-' + themeId);
+            }
+            currentTheme = themeId;
+            saveAllData();
+        }
+
+        function isThemeOwned(themeId) {
+            return ownedThemes.has(themeId);
+        }
+
+        function buyTheme(themeId) {
+            const theme = THEMES.find(t => t.id === themeId);
+            if (!theme) return false;
+            if (ownedThemes.has(themeId)) {
+                applyTheme(themeId);
+                shopStatus.textContent = `✅ Тема "${theme.name}" активирована!`;
+                renderShop();
+                return true;
+            }
+            if (currency < theme.price) {
+                shopStatus.textContent = `⚠️ Не хватает 🪙! Нужно ${theme.price}`;
+                return false;
+            }
+            currency -= theme.price;
+            ownedThemes.add(themeId);
+            applyTheme(themeId);
+            questStats.shopPurchases++;
+            checkQuests();
+            saveAllData();
+            updateCurrencyDisplay();
+            renderShop();
+            shopStatus.textContent = `✅ Куплена и активирована: ${theme.name}`;
+            return true;
+        }
+
+        // ===== ДОНАТ =====
+        function buyRubItem(itemId) {
+            const item = RUB_ITEMS.find(i => i.id === itemId);
+            if (!item) return false;
+            if (rubBalance < item.price) {
+                shopStatus.textContent = `⚠️ Не хватает ₽! Нужно ${item.price} ₽`;
+                return false;
+            }
+            rubBalance -= item.price;
+            if (itemId === 'rub_vip') {
+                vipActive = true;
+                vipGamesLeft = 10;
+                shopStatus.textContent = `👑 VIP активирован на 10 игр!`;
+            } else {
+                const amounts = { 'rub_50': 50, 'rub_150': 150, 'rub_400': 400, 'rub_1000': 1000 };
+                const bonus = amounts[itemId] || 0;
+                currency += bonus;
+                shopStatus.textContent = `✅ +${bonus} 🪙 за ${item.price} ₽`;
+            }
+            questStats.shopPurchases++;
+            checkQuests();
+            saveAllData();
+            updateCurrencyDisplay();
+            renderShop();
+            return true;
+        }
+
+        // ===== ВАЛЮТА =====
+        function updateCurrencyDisplay() {
+            currencyAmount.textContent = currency;
+            rubAmount.textContent = rubBalance.toFixed(2);
+            const canUseHint = currency >= HINT_COST && !gameOver;
+            hintBtn.disabled = !canUseHint;
+            if (vipActive && vipGamesLeft > 0) {
+                hintBtn.disabled = false;
+                hintBtn.innerHTML = `👑 VIP <span class="cost">(${vipGamesLeft} игр)</span>`;
+            } else if (vipActive && vipGamesLeft <= 0) {
+                vipActive = false;
+                vipGamesLeft = 0;
+                saveAllData();
+                hintBtn.innerHTML = `💡 <span class="cost">(50🪙)</span>`;
+            } else {
+                hintBtn.innerHTML = `💡 <span class="cost">(50🪙)</span>`;
+            }
+        }
+
+        function addCurrency(amount) {
+            currency += amount;
+            saveAllData();
+            updateCurrencyDisplay();
+        }
+
+        // ===== ПОДСКАЗКА =====
+        function useHint() {
+            if (gameOver) return;
+            if (vipActive && vipGamesLeft > 0) {
+                vipGamesLeft--;
+                if (vipGamesLeft <= 0) { vipActive = false; vipGamesLeft = 0; }
+                saveAllData();
+                for (let ch of currentWord) {
+                    if (!guessedLetters.includes(ch.toLowerCase())) {
+                        const letter = ch.toLowerCase();
+                        handleLetterClick(letter);
+                        setMessage(`👑 VIP-подсказка: буква «${ch.toUpperCase()}» открыта! (осталось ${vipGamesLeft} игр)`, 'earn');
+                        updateCurrencyDisplay();
+                        return;
+                    }
+                }
+                setMessage('⚠️ Все буквы уже открыты!', '');
+                return;
+            }
+            if (currency < HINT_COST) {
+                setMessage(`⚠️ Не хватает 🪙${HINT_COST}. Заработайте больше!`, '');
+                return;
+            }
+            for (let ch of currentWord) {
+                if (!guessedLetters.includes(ch.toLowerCase())) {
+                    const letter = ch.toLowerCase();
+                    addCurrency(-HINT_COST);
+                    questStats.hintsUsed++;
+                    checkQuests();
+                    saveAllData();
+                    handleLetterClick(letter);
+                    setMessage(`💡 Подсказка: буква «${ch.toUpperCase()}» открыта! (-${HINT_COST}🪙)`, 'earn');
+                    return;
+                }
+            }
+            setMessage('⚠️ Все буквы уже открыты!', '');
+        }
+
+        // ===== ИГРОВЫЕ ФУНКЦИИ =====
+        function resetHangman() {
+            for (let key in parts) {
+                if (parts[key]) parts[key].setAttribute('opacity', '0');
+            }
+            parts.rope.setAttribute('opacity', '1');
+        }
+
+        function updateHangman(errors) {
+            const sequence = ['head', 'body', 'leftArm', 'rightArm', 'leftLeg', 'rightLeg'];
+            for (let i = 0; i < sequence.length; i++) {
+                const part = parts[sequence[i]];
+                if (part) {
+                    part.setAttribute('opacity', (i < errors) ? '1' : '0');
+                }
+            }
+        }
+
+        function checkWin(word, guessed) {
+            const wordChars = word.split('');
+            for (let ch of wordChars) {
+                if (!guessed.includes(ch.toLowerCase())) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        function renderWord(word, guessed) {
+            let display = '';
+            for (let ch of word) {
+                if (guessed.includes(ch.toLowerCase())) {
+                    display += ch + ' ';
+                } else {
+                    display += '_ ';
+                }
+            }
+            wordDisplay.textContent = display.trim() || '_';
+        }
+
+        function renderGuessedLetters(guessed) {
+            if (guessed.length === 0) {
+                guessedLettersSpan.textContent = '⚡';
+                return;
+            }
+            const sorted = [...guessed].sort();
+            guessedLettersSpan.textContent = sorted.join('  ');
+        }
+
+        function updateErrorCounter() {
+            errorCounter.textContent = 6 - remainingErrors;
+        }
+
+        function setMessage(text, type = '') {
+            messageBox.textContent = text;
+            messageBox.className = 'message-box' + (type ? ' ' + type : '');
+        }
+
+        function endGame(won) {
+            if (gameOver) return;
+            gameOver = true;
+            if (won) {
+                let reward = 20 + Math.floor(Math.random() * 30);
+                // Бонус за сложность
+                if (currentDifficulty === 'medium') reward += 15;
+                if (currentDifficulty === 'hard') reward += 35;
+                addCurrency(reward);
+                questStats.wins++;
+                questStats.totalWords++;
+                questStats.streak++;
+                if (questStats.streak > questStats.bestStreak) {
+                    questStats.bestStreak = questStats.streak;
+                }
+                if (remainingErrors === 6) {
+                    questStats.noMistakeGames++;
+                }
+                checkQuests();
+                saveAllData();
+                const diffText = { easy: '🟢 Лёгкий', medium: '🟡 Средний', hard: '🔴 Сложный' }[currentDifficulty] || '';
+                setMessage(`🎉 ПОБЕДА! +${reward}🪙 (${diffText}) Компания аплодирует! 🎉`, 'win');
+            } else {
+                questStats.streak = 0;
+                saveAllData();
+                setMessage(`😵 ПОРАЖЕНИЕ... Загадано: ${currentWord}`, 'lose');
+                updateHangman(6);
+            }
+            document.querySelectorAll('.key').forEach(btn => btn.disabled = true);
+            updateCurrencyDisplay();
+        }
+
+        function handleLetterClick(letter) {
+            if (gameOver) return;
+            if (guessedLetters.includes(letter)) return;
+            guessedLetters.push(letter);
+            renderGuessedLetters(guessedLetters);
+            const letterUpper = letter.toUpperCase();
+            if (currentWord.includes(letterUpper)) {
+                renderWord(currentWord, guessedLetters);
+                const keyBtn = document.querySelector(`.key[data-letter="${letter}"]`);
+                if (keyBtn) { keyBtn.classList.add('correct'); keyBtn.disabled = true; }
+                if (checkWin(currentWord, guessedLetters)) { endGame(true); return; }
+                setMessage('✅ Есть такая буква!', '');
+            } else {
+                remainingErrors--;
+                updateErrorCounter();
+                const keyBtn = document.querySelector(`.key[data-letter="${letter}"]`);
+                if (keyBtn) { keyBtn.classList.add('wrong'); keyBtn.disabled = true; }
+                const errorsCount = 6 - remainingErrors;
+                updateHangman(errorsCount);
+                if (remainingErrors === 0) { endGame(false); return; }
+                setMessage(`❌ Нет буквы ${letterUpper}`, '');
+            }
+        }
+
+        // ===== КЛАВИАТУРА =====
+        function createKeyboard() {
+            keyboardContainer.innerHTML = '';
+            const alphabet = 'абвгдеёжзийклмнопрстуфхцчшщъыьэюя'.split('');
+            for (let ch of alphabet) {
+                const btn = document.createElement('button');
+                btn.className = 'key';
+                btn.textContent = ch.toUpperCase();
+                btn.dataset.letter = ch;
+                btn.addEventListener('click', function(e) {
+                    handleLetterClick(this.dataset.letter);
+                });
+                keyboardContainer.appendChild(btn);
+            }
+        }
+
+        // ===== СЛОВА =====
+        function updateWordPool() {
+            if (useCustomOnly && customWords.length > 0) {
+                wordPool = customWords.map(w => ({ ...w }));
+            } else if (customWords.length > 0) {
+                const combined = [...DEFAULT_WORDS, ...customWords];
+                const seen = new Set();
+                wordPool = combined.filter(item => {
+                    const key = item.word.toUpperCase();
+                    if (seen.has(key)) return false;
+                    seen.add(key);
+                    return true;
+                });
+            } else {
+                wordPool = DEFAULT_WORDS.map(w => ({ ...w }));
+            }
+            if (wordPool.length === 0) {
+                wordPool = DEFAULT_WORDS.map(w => ({ ...w }));
+                useCustomOnly = false;
+            }
+            updateCustomButtonState();
+        }
+
+        function updateCustomButtonState() {
+            if (useCustomOnly && customWords.length > 0) {
+                customModeBtn.textContent = '🔒 Свои (вкл)';
+                customModeBtn.classList.add('active');
+            } else if (customWords.length > 0) {
+                customModeBtn.textContent = '✏️ Свои + стандарт';
+                customModeBtn.classList.remove('active');
+            } else {
+                customModeBtn.textContent = '✏️ Добавить слова';
+                customModeBtn.classList.remove('active');
+            }
+        }
+
+        function pickRandomWord() {
+            if (wordPool.length === 0) updateWordPool();
+            const idx = Math.floor(Math.random() * wordPool.length);
+            const picked = wordPool[idx];
+            currentWord = picked.word.toUpperCase();
+            currentQuestion = picked.question || 'Без подсказки';
+            currentDifficulty = picked.difficulty || 'easy';
+        }
+
+        function resetGame() {
+            if (wordPool.length === 0) updateWordPool();
+            pickRandomWord();
+            questionText.textContent = currentQuestion;
+            
+            // Обновляем бейдж сложности
+            const diffMap = {
+                easy: { text: '🟢 ЛЁГКИЙ', class: 'easy' },
+                medium: { text: '🟡 СРЕДНИЙ', class: 'medium' },
+                hard: { text: '🔴 СЛОЖНЫЙ', class: 'hard' }
+            };
+            const diff = diffMap[currentDifficulty] || diffMap.easy;
+            difficultyBadge.textContent = diff.text;
+            difficultyBadge.className = 'difficulty ' + diff.class;
+            
+            guessedLetters = [];
+            remainingErrors = 6;
+            gameOver = false;
+            resetHangman();
+            document.querySelectorAll('.key').forEach(btn => {
+                btn.disabled = false;
+                btn.classList.remove('correct', 'wrong');
+            });
+            renderWord(currentWord, guessedLetters);
+            renderGuessedLetters(guessedLetters);
+            updateErrorCounter();
+            updateCurrencyDisplay();
+            const diffText = { easy: '🟢', medium: '🟡', hard: '🔴' }[currentDifficulty] || '';
+            setMessage(`💡 Угадайте слово ${diffText}`, '');
+        }
+
+        // ===== КАСТОМНЫЕ СЛОВА =====
+        function renderCustomList() {
+            customCount.textContent = customWords.length;
+            if (customWords.length === 0) {
+                customListContainer.innerHTML = `<div class="empty">Пока нет своих слов</div>`;
+                return;
+            }
+            let html = '';
+            customWords.forEach((item, index) => {
+                const word = item.word.toUpperCase();
+                const q = item.question || '—';
+                const diff = item.difficulty || 'easy';
+                const diffEmoji = { easy: '🟢', medium: '🟡', hard: '🔴' }[diff] || '🟢';
+                html += `<div class="item"><span><strong>${word}</strong> — ${q} ${diffEmoji}</span><button class="del" data-index="${index}">✕</button></div>`;
+            });
+            customListContainer.innerHTML = html;
+            customListContainer.querySelectorAll('.del').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const idx = parseInt(this.dataset.index);
+                    customWords.splice(idx, 1);
+                    saveAllData();
+                    renderCustomList();
+                    updateWordPool();
+                    statusMessage.textContent = '🗑️ Слово удалено';
+                    if (wordPool.length === 0) resetGame();
+                });
+            });
+        }
+
+        function addCustomWord(word, question, difficulty) {
+            const w = word.trim().toUpperCase();
+            const q = question.trim() || 'Без подсказки';
+            const diff = difficulty || 'easy';
+            if (w.length < 2) { statusMessage.textContent = '⚠️ Слово слишком короткое'; return false; }
+            if (customWords.some(item => item.word.toUpperCase() === w)) { statusMessage.textContent = '⚠️ Такое слово уже есть'; return false; }
+            customWords.push({ word: w, question: q, difficulty: diff });
+            questStats.customWordsAdded++;
+            checkQuests();
+            saveAllData();
+            renderCustomList();
+            updateWordPool();
+            statusMessage.textContent = `✅ Добавлено: ${w} (${diff})`;
+            return true;
+        }
+
+        // ===== МАГАЗИН =====
+        function renderShop() {
+            shopRubBalance.textContent = rubBalance.toFixed(2);
+            shopThemesGrid.innerHTML = '';
+            THEMES.forEach(theme => {
+                const owned = isThemeOwned(theme.id);
+                const isCurrent = currentTheme === theme.id;
+                const div = document.createElement('div');
+                div.className = 'shop-item' + (isCurrent ? ' current' : '');
+                div.innerHTML = `
+                    <div class="icon">${theme.name.split(' ')[0]}</div>
+                    <div class="name">${theme.name}</div>
+                    <div class="desc">${theme.desc}</div>
+                    <div class="price">${theme.price === 0 ? 'Бесплатно' : theme.price + ' 🪙'}</div>
+                    <button class="btn ${owned ? (isCurrent ? 'owned' : 'activate') : 'buy-coin'}" 
+                            data-theme="${theme.id}" 
+                            ${owned && isCurrent ? 'disabled' : ''}>
+                        ${owned ? (isCurrent ? '✅ Активна' : '🔄 Активировать') : 'Купить'}
+                    </button>
+                `;
+                shopThemesGrid.appendChild(div);
+                
+                const btn = div.querySelector('button');
+                btn.addEventListener('click', function() {
+                    buyTheme(theme.id);
+                });
+            });
+            
+            shopRubGrid.innerHTML = '';
+            RUB_ITEMS.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'shop-item';
+                div.innerHTML = `
+                    <div class="icon">${item.icon}</div>
+                    <div class="name">${item.name}</div>
+                    <div class="desc">${item.desc}</div>
+                    <div class="price rub-price">${item.price} ₽</div>
+                    <button class="btn buy-rub" data-item="${item.id}">Купить</button>
+                `;
+                shopRubGrid.appendChild(div);
+                div.querySelector('button').addEventListener('click', function() {
+                    buyRubItem(item.id);
+                });
+            });
+        }
+
+        function openShop() { shopModal.classList.add('open'); renderShop(); shopStatus.textContent = '💎 Добро пожаловать в магазин!'; }
+        function closeShop() { shopModal.classList.remove('open'); }
+        function openCustomModal() { customModal.classList.add('open'); renderCustomList(); customWordInput.value = ''; customQuestionInput.value = ''; customBulkInput.value = ''; statusMessage.textContent = customWords.length > 0 ? '📚 Слова загружены' : '➕ Добавьте свои слова'; }
+        function closeCustomModal() { customModal.classList.remove('open'); }
+        function openQuests() { questModal.classList.add('open'); renderQuests(); }
+        function closeQuests() { questModal.classList.remove('open'); }
+
+        // ===== СОБЫТИЯ =====
+        customModal.addEventListener('click', function(e) { if (e.target === customModal) closeCustomModal(); });
+        closeModalBtn.addEventListener('click', closeCustomModal);
+        shopModal.addEventListener('click', function(e) { if (e.target === shopModal) closeShop(); });
+        closeShopBtn.addEventListener('click', closeShop);
+        questModal.addEventListener('click', function(e) { if (e.target === questModal) closeQuests(); });
+        closeQuestBtn.addEventListener('click', closeQuests);
+
+        shopBtn.addEventListener('click', openShop);
+        questBtn.addEventListener('click', openQuests);
+        document.getElementById('currencyDisplay').addEventListener('click', openShop);
+        document.querySelector('h1').addEventListener('dblclick', openCustomModal);
+
+        customModeBtn.addEventListener('click', function() {
+            if (customWords.length === 0) { openCustomModal(); return; }
+            useCustomOnly = !useCustomOnly;
+            updateWordPool();
+            if (wordPool.length === 0) { useCustomOnly = false; updateWordPool(); }
+            updateCustomButtonState();
+            resetGame();
+            setMessage(`🔀 Режим: ${useCustomOnly ? 'только свои' : 'смешанный'} (${wordPool.length} слов)`, '');
+        });
+
+        resetBtn.addEventListener('click', resetGame);
+        hintBtn.addEventListener('click', useHint);
+
+        addCustomBtn.addEventListener('click', function() {
+            const diff = customDifficultySelect.value || 'easy';
+            if (addCustomWord(customWordInput.value, customQuestionInput.value, diff)) {
+                customWordInput.value = '';
+                customQuestionInput.value = '';
+            }
+        });
+        customWordInput.addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault(); customQuestionInput.focus(); } });
+        customQuestionInput.addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault(); addCustomBtn.click(); } });
+
+        applyCustomBtn.addEventListener('click', function() {
+            const bulk = customBulkInput.value;
+            if (!bulk.trim()) { statusMessage.textContent = '⚠️ Вставьте слова в формате СЛОВО:вопрос:сложность'; return; }
+            const lines = bulk.split('\n').filter(line => line.trim());
+            let added = 0;
+            for (let line of lines) {
+                const parts = line.split(':');
+                const word = parts[0]?.trim() || '';
+                const question = parts[1]?.trim() || 'Без подсказки';
+                const difficulty = parts[2]?.trim()?.toLowerCase() || 'easy';
+                const validDiff = ['easy', 'medium', 'hard'].includes(difficulty) ? difficulty : 'easy';
+                if (word.length >= 2 && !customWords.some(item => item.word.toUpperCase() === word.toUpperCase())) {
+                    customWords.push({ word: word.toUpperCase(), question: question, difficulty: validDiff });
+                    added++;
+                }
+            }
+            if (added > 0) {
+                questStats.customWordsAdded += added;
+                checkQuests();
+                saveAllData();
+                renderCustomList();
+                updateWordPool();
+                statusMessage.textContent = `✅ Добавлено ${added} слов`;
+                customBulkInput.value = '';
+            } else {
+                statusMessage.textContent = '⚠️ Не найдено новых слов';
+            }
+        });
+
+        // ===== ИНИЦИАЛИЗАЦИЯ =====
+        function init() {
+            loadAllData();
+            updateWordPool();
+            createKeyboard();
+            resetGame();
+            updateCustomButtonState();
+            applyTheme(currentTheme);
+            checkQuests();
+            console.log('🕊️ Виселица загружена!');
+            console.log(`📚 Слов в пуле: ${wordPool.length}, кастомных: ${customWords.length}`);
+            console.log(`🪙 Монет: ${currency}, ₽: ${rubBalance}`);
+            console.log(`🎨 Тема: ${currentTheme}, VIP: ${vipActive ? 'активен ('+vipGamesLeft+' игр)' : 'нет'}`);
+            console.log(`📜 Заданий выполнено: ${quests.filter(q => q.completed && claimedQuests.has(q.id)).length}/${quests.length}`);
+            console.log(`⏰ Рубли: +5₽ каждую минуту`);
+            console.log(`📊 Сложность: ${currentDifficulty}`);
+        }
+
+        init();
+    })();
+</script>
+</body>
+</html>
