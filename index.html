@@ -575,7 +575,7 @@
     <div class="question-area" id="questionArea">
         <span class="label">❓ Вопрос</span>
         <span class="question-text" id="questionText">Загружаем...</span>
-        <span class="difficulty easy" id="difficultyBadge">ЛЁГКИЙ</span>
+        <span class="difficulty easy" id="difficultyBadge">🟢 ЛЁГКИЙ</span>
     </div>
 
     <div class="word-area" id="wordDisplay">_ _ _ _ _</div>
@@ -749,13 +749,13 @@
             { id: 'rainbow', name: '🌈 Радуга', desc: 'Яркие краски', price: 500, category: 'coin' }
         ];
 
-        // ===== ДОНАТ-ПРЕДМЕТЫ =====
+        // ===== ДОНАТ-ПРЕДМЕТЫ (ЦЕНЫ УВЕЛИЧЕНЫ В 10 РАЗ!) =====
         const RUB_ITEMS = [
-            { id: 'rub_50', name: '💎 50 монет', desc: '+50 🪙 к балансу', price: 0.50, category: 'rub', icon: '🪙' },
-            { id: 'rub_150', name: '💎 150 монет', desc: '+150 🪙 к балансу', price: 1.00, category: 'rub', icon: '🪙' },
-            { id: 'rub_400', name: '💎 400 монет', desc: '+400 🪙 к балансу', price: 2.50, category: 'rub', icon: '🪙' },
-            { id: 'rub_1000', name: '💎 1000 монет', desc: '+1000 🪙 к балансу', price: 5.00, category: 'rub', icon: '🪙' },
-            { id: 'rub_vip', name: '👑 VIP-статус', desc: 'Бесплатные подсказки на 10 игр', price: 10.00, category: 'rub', icon: '👑' }
+            { id: 'rub_50', name: '💎 50 монет', desc: '+50 🪙 к балансу', price: 5.00, category: 'rub', icon: '🪙' },
+            { id: 'rub_150', name: '💎 150 монет', desc: '+150 🪙 к балансу', price: 10.00, category: 'rub', icon: '🪙' },
+            { id: 'rub_400', name: '💎 400 монет', desc: '+400 🪙 к балансу', price: 25.00, category: 'rub', icon: '🪙' },
+            { id: 'rub_1000', name: '💎 1000 монет', desc: '+1000 🪙 к балансу', price: 50.00, category: 'rub', icon: '🪙' },
+            { id: 'rub_vip', name: '👑 VIP-статус', desc: 'Бесплатные подсказки на 10 игр', price: 100.00, category: 'rub', icon: '👑' }
         ];
 
         // ===== ЗАДАНИЯ =====
@@ -1236,7 +1236,6 @@
             gameOver = true;
             if (won) {
                 let reward = 20 + Math.floor(Math.random() * 30);
-                // Бонус за сложность
                 if (currentDifficulty === 'medium') reward += 15;
                 if (currentDifficulty === 'hard') reward += 35;
                 addCurrency(reward);
@@ -1353,7 +1352,6 @@
             pickRandomWord();
             questionText.textContent = currentQuestion;
             
-            // Обновляем бейдж сложности
             const diffMap = {
                 easy: { text: '🟢 ЛЁГКИЙ', class: 'easy' },
                 medium: { text: '🟡 СРЕДНИЙ', class: 'medium' },
@@ -1558,6 +1556,7 @@
             console.log(`📜 Заданий выполнено: ${quests.filter(q => q.completed && claimedQuests.has(q.id)).length}/${quests.length}`);
             console.log(`⏰ Рубли: +5₽ каждую минуту`);
             console.log(`📊 Сложность: ${currentDifficulty}`);
+            console.log(`💰 Донат-предметы стали в 10 раз дороже!`);
         }
 
         init();
